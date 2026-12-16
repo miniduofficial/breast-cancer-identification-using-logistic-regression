@@ -46,6 +46,9 @@ plots/
 data/
 datasets/
 
+# Isolated Streamlit experiment dashboard repository
+logistic_regressio_exp/
+
 # Temporary files
 *.tmp
 *.bak

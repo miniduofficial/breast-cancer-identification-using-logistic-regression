@@ -80,6 +80,11 @@ def specificity(TN, FP):
         return 0
     return TN / (TN + FP)
 
+def f1_score (prec, rec):
+    if prec + rec == 0:
+        return 0
+    return 2*(prec*rec)/(prec + rec)
+
 def cv_eval (w, b, X_cv_norm, y_cv):
     TP, TN, FP, FN = confusion_matrix(w, b, X_cv_norm, y_cv)
 
@@ -89,6 +94,7 @@ def cv_eval (w, b, X_cv_norm, y_cv):
     prec = precision(TP, FP)
     rec = recall(TP, FN)
     spec = specificity(TN, FP)
+    f1 = f1_score(prec, rec)
 
     print("\n" + "─" * terminal_width)
     print("Logistic Regression Evaluation".center(terminal_width))
@@ -99,3 +105,4 @@ def cv_eval (w, b, X_cv_norm, y_cv):
     print(f"{DIM}Precision           :{RESET} {color_higher_better(prec)}")
     print(f"{DIM}Recall              :{RESET} {color_higher_better(rec)}")
     print(f"{DIM}Specificity         :{RESET} {color_higher_better(spec)}")
+    print(f"{DIM}F1                  :{RESET} {color_higher_better(f1)}")
